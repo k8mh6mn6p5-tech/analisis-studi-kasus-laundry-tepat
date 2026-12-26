@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Analisis Studi Kasus — LaundryTepat</title>
+<style>
+  @font-face { font-family: 'Instrument Sans'; src: url('assets/fonts/InstrumentSans-Regular.ttf') format('truetype'); font-weight: 400; font-style: normal; }
+  @font-face { font-family: 'Instrument Sans'; src: url('assets/fonts/InstrumentSans-Bold.ttf') format('truetype'); font-weight: 700; font-style: normal; }
+  @font-face { font-family: 'Instrument Sans'; src: url('assets/fonts/InstrumentSans-Italic.ttf') format('truetype'); font-weight: 400; font-style: italic; }
+  @font-face { font-family: 'Instrument Serif'; src: url('assets/fonts/InstrumentSerif-Regular.ttf') format('truetype'); font-weight: 400; font-style: normal; }
+  @font-face { font-family: 'Instrument Serif'; src: url('assets/fonts/InstrumentSerif-Italic.ttf') format('truetype'); font-weight: 400; font-style: italic; }
+  @font-face { font-family: 'DM Mono'; src: url('assets/fonts/DMMono-Regular.ttf') format('truetype'); font-weight: 400; font-style: normal; }
+
+  :root {
+    --paper: #F4EFE6;
+    --paper-deep: #ECE5D8;
+    --white: #FFFDF8;
+    --ink: #102B3F;
+    --ink-2: #344D5C;
+    --muted: #6A7B83;
+    --line: #D7CFC0;
+    --line-soft: #E6DFD2;
+    --teal: #0E7C78;
+    --teal-dark: #0A5D5A;
+    --teal-soft: #DCEDE9;
+    --teal-pale: #EDF6F3;
+    --amber: #E3A13B;
+    --amber-dark: #8B5A10;
+    --amber-soft: #F7E7CB;
+    --coral: #C95F4B;
+    --coral-dark: #9E3F2F;
+    --coral-soft: #F5DDD6;
+  }
+
+  * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+  html, body { margin: 0; padding: 0; background: #D9D2C6; }
+
+  body {
+    font-family: 'Instrument Sans', sans-serif;
+    font-size: 8.6pt;
+    line-height: 1.45;
+    color: var(--ink-2);
+    font-kerning: normal;
+    text-rendering: geometricPrecision;
+  }
+
+  .page {
+    position: relative;
+    width: 210mm;
+    height: 297mm;
+    overflow: hidden;
+    background:
+      radial-gradient(circle at 92% 4%, rgba(227,161,59,.09), transparent 24%),
+      radial-gradient(circle at 4% 96%, rgba(14,124,120,.06), transparent 26%),
+      var(--paper);
+    padding: 11mm 14mm 15mm;
+    page-break-after: always;
+    break-after: page;
+  }
+  .page:last-child { page-break-after: auto; break-after: auto; }
+
+  @page { size: A4; margin: 0; }
+
+  strong { font-weight: 700; color: var(--ink); }
+  em { font-style: italic; }
+  .amber { color: var(--amber); }
+
+  /* ============ PAGE 1: MASTHEAD ============ */
+  .masthead {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 7mm;
+    margin-bottom: 4.2mm;
+  }
+  .mast-left { padding-top: 1mm; max-width: 126mm; flex: 1; }
+  .kicker {
+    display: flex;
+    align-items: center;
+    gap: 2.2mm;
+    font-family: 'DM Mono', monospace;
+    font-size: 6.4pt;
+    letter-spacing: .13em;
+    text-transform: uppercase;
+    color: var(--teal-dark);
+  }
+  .kicker .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 1.4mm;
+    background: var(--ink);
+    color: var(--paper);
+    padding: 1.05mm 2.4mm 1mm;
+    border-radius: 99mm;
+    font-family: 'Instrument Sans', sans-serif;
+    font-weight: 700;
+    font-size: 6.1pt;
+    letter-spacing: .11em;
+  }
+  .kicker .pill::before {
+    content: '';
+    width: 1.3mm; height: 1.3mm; border-radius: 50%;
+    background: var(--amber);
+    display: inline-block;
+  }
+  .kicker .slash { color: var(--line); letter-spacing: 0; }
+  h1 {
+    font-family: 'Instrument Serif', serif;
+    font-weight: 400;
+    font-size: 46pt;
+    line-height: .92;
+    letter-spacing: -.03em;
+    color: var(--ink);
+    margin: 3.3mm 0 2.1mm -0.7mm;
+  }
+  h1 .title-dot { color: var(--amber); margin-left: .3mm; }
+  .tagline {
+    margin: 0;
+    font-size: 12.3pt;
+    line-height: 1.25;
+    letter-spacing: -.012em;
+    color: var(--ink-2);
+  }
+  .tagline em {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-size: 14.4pt;
+    color: var(--teal-dark);
+    letter-spacing: 0;
+    padding: 0 .3mm;
+  }
+
+  /* Order tag ticket */
+  .order-tag {
+    flex: 0 0 51mm;
+    width: 51mm;
+    background: var(--white);
+    border: .3mm solid var(--line);
+    border-radius: 3.8mm;
+    box-shadow: 0 1.4mm 3.4mm rgba(16,43,63,.11), 0 .2mm .5mm rgba(16,43,63,.05);
+    padding: 2.8mm 3.7mm 2.3mm;
+    position: relative;
+    margin-top: .5mm;
+  }
+  .tag-notch {
+    position: absolute;
+    top: 27.4mm;
+    width: 3.6mm; height: 3.6mm;
+    border-radius: 50%;
+    background: var(--paper);
+    border: .3mm solid var(--line);
+    z-index: 3;
+  }
+  .tag-notch.left { left: -2mm; }
+  .tag-notch.right { right: -2mm; }
+  .tag-head {
+    display: flex;
+    align-items: center;
+    gap: 1.25mm;
+    margin-bottom: 1.8mm;
+    height: 4.4mm;
+  }
+  .tag-head .brand-name {
+    font-size: 6.25pt;
+    font-weight: 700;
+    letter-spacing: .085em;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+  .tag-head .tag-word {
+    margin-left: auto;
+    font-family: 'DM Mono', monospace;
+    font-size: 4.85pt;
+    letter-spacing: .1em;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .mark { display: block; width: 4.2mm; height: 4.2mm; flex: 0 0 auto; }
+  .tag-body { display: flex; gap: 2.4mm; align-items: stretch; height: 18.8mm; }
+  .qr { width: 18.8mm; height: 18.8mm; display: block; flex: 0 0 auto; }
+  .tag-info { display: flex; flex-direction: column; min-width: 0; flex: 1; padding: .05mm 0 0; }
+  .tag-small-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 4.75pt;
+    letter-spacing: .11em;
+    color: var(--muted);
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .tag-no {
+    font-size: 9.8pt;
+    font-weight: 700;
+    color: var(--ink);
+    letter-spacing: .005em;
+    line-height: 1.1;
+    margin: .5mm 0 .9mm;
+    white-space: nowrap;
+  }
+  .tag-meta { font-size: 6.45pt; color: var(--ink-2); line-height: 1.28; white-space: nowrap; }
+  .tag-status {
+    margin-top: auto;
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    gap: 1mm;
+    font-family: 'DM Mono', monospace;
+    font-size: 4.75pt;
+    letter-spacing: .045em;
+    color: var(--teal-dark);
+    background: var(--teal-soft);
+    border-radius: 99mm;
+    padding: .9mm 1.5mm .8mm;
+    white-space: nowrap;
+  }
+  .tag-status::before {
+    content: '';
+    width: 1.1mm; height: 1.1mm; border-radius: 50%;
+    background: var(--teal);
+    flex: 0 0 auto;
+  }
+  .tag-foot {
+    margin-top: 1.45mm;
+    padding-top: 1.35mm;
+    border-top: .3mm dashed var(--line);
+    text-align: center;
+    font-family: 'DM Mono', monospace;
+    font-size: 4.65pt;
+    letter-spacing: .05em;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  /* ============ CASE BAND ============ */
+  .case-band {
+    position: relative;
+    display: flex;
+    gap: 5mm;
+    align-items: stretch;
+    background: linear-gradient(112deg, #102B3F 0%, #12384A 58%, #0D4B4C 100%);
+    color: var(--paper);
+    border-radius: 4.2mm;
+    padding: 4.25mm 5.4mm 4.25mm 5.8mm;
+    overflow: hidden;
+    margin-bottom: 5.6mm;
+    box-shadow: 0 1.5mm 4mm rgba(16,43,63,.14);
+  }
+  .ripples {
+    position: absolute;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .case-band .ripples { width: 108mm; height: 108mm; right: -26mm; top: -40mm; opacity: .17; }
+  .case-copy { position: relative; z-index: 1; width: 113mm; flex: 0 0 113mm; }
+  .band-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 6.2pt;
+    letter-spacing: .16em;
+    color: var(--amber);
+    text-transform: uppercase;
+    margin-bottom: 1.25mm;
+  }
+  .case-copy p {
+    margin: 0;
+    font-size: 8.3pt;
+    line-height: 1.47;
+    color: rgba(255,253,248,.88);
+  }
+  .case-copy strong { color: var(--white); font-weight: 700; }
+  .case-stats {
+    position: relative;
+    z-index: 1;
+    flex: 1;
+    display: flex;
+    align-items: stretch;
+    min-width: 0;
+  }
+  .stat {
+    flex: 1;
+    min-width: 0;
+    padding: 0 2mm 0 2.6mm;
+    border-left: .25mm solid rgba(255,253,248,.19);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .stat:first-child { border-left: 0; padding-left: .4mm; }
+  .stat:last-child { padding-right: 0; }
+  .stat-num {
+    font-family: 'Instrument Serif', serif;
+    font-size: 19pt;
+    line-height: .95;
+    letter-spacing: -.02em;
+    color: var(--amber);
+  }
+  .stat-num span { font-size: 11.5pt; margin-left: .35mm; }
+  .stat-label {
+    margin-top: 1.45mm;
+    font-size: 6.35pt;
+    line-height: 1.34;
+    color: rgba(255,253,248,.76);
+  }
+
+  /* ============ SECTION HEADS ============ */
+  .block { position: relative; }
+  .sec-01 { margin-bottom: 6.2mm; }
+  .sec-head { margin-bottom: 3.4mm; }
+  .sec-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 2.1mm;
+    margin-bottom: 1.6mm;
+    font-family: 'DM Mono', monospace;
+    font-size: 6.4pt;
+    letter-spacing: .13em;
+    text-transform: uppercase;
+    color: var(--teal-dark);
+  }
+  .sec-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 6.5mm;
+    height: 4.5mm;
+    padding: 0 1.4mm;
+    border-radius: 99mm;
+    background: var(--ink);
+    color: var(--paper);
+    font-family: 'DM Mono', monospace;
+    font-size: 5.9pt;
+    letter-spacing: .02em;
+  }
+  .sec-name { font-weight: 400; }
+  .sec-line { flex: 1; height: 0; border-top: .25mm solid var(--line); margin-left: 1mm; }
+  h2 {
+    margin: 0 0 1.25mm;
+    font-family: 'Instrument Serif', serif;
+    font-weight: 400;
+    font-size: 20.5pt;
+    line-height: 1.02;
+    letter-spacing: -.012em;
+    color: var(--ink);
+  }
+  h2 .dot-amber { color: var(--amber); margin-left: .2mm; }
+  .deck {
+    margin: 0;
+    color: var(--ink-2);
+    font-size: 8.5pt;
+    line-height: 1.42;
+    max-width: 178mm;
+  }
+
+  /* ============ 01 MASALAH ============ */
+  .problem-grid {
+    display: grid;
+    grid-template-columns: 1.1fr .9fr;
+    gap: 5mm;
+    align-items: stretch;
+  }
+  .problem-copy { padding-top: .8mm; }
+  .problem-copy p { margin: 0 0 2.1mm; font-size: 8.55pt; line-height: 1.49; }
+  .problem-copy p:last-child { margin-bottom: 0; }
+  .pain-card {
+    background: var(--white);
+    border: .3mm solid var(--line);
+    border-radius: 3.2mm;
+    padding: 3.3mm 3.8mm 3.2mm;
+    box-shadow: 0 .8mm 2.2mm rgba(16,43,63,.045);
+  }
+  .card-kicker {
+    display: flex;
+    align-items: center;
+    gap: 1.7mm;
+    margin-bottom: 2.2mm;
+    font-family: 'DM Mono', monospace;
+    font-size: 6.1pt;
+    letter-spacing: .13em;
+    text-transform: uppercase;
+    color: var(--coral-dark);
+  }
+  .card-kicker::before {
+    content: '';
+    width: 1.6mm; height: 1.6mm; border-radius: 50%;
+    background: var(--coral);
+    flex: 0 0 auto;
+  }
+  .pain-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 1.65mm; }
+  .pain-list li { display: flex; align-items: flex-start; gap: 2mm; font-size: 7.85pt; line-height: 1.36; color: var(--ink-2); }
+  .p-badge {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 5.6mm;
+    height: 4.1mm;
+    padding: 0 1mm;
+    border-radius: 1.15mm;
+    background: var(--coral-soft);
+    color: var(--coral-dark);
+    font-family: 'DM Mono', monospace;
+    font-size: 5.45pt;
+    letter-spacing: .02em;
+    margin-top: .15mm;
+  }
+  .insight {
+    display: flex;
+    align-items: center;
+    gap: 4mm;
+    margin-top: 3.4mm;
+    padding: 2.7mm 4mm 2.7mm 4mm;
+    background: var(--white);
+    border: .3mm solid var(--line);
+    border-left: 1.45mm solid var(--amber);
+    border-radius: 2.5mm;
+    box-shadow: 0 .7mm 1.8mm rgba(16,43,63,.035);
+  }
+  .insight-label {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    height: 5.2mm;
+    padding: 0 2.3mm;
+    border-radius: 99mm;
+    background: var(--amber-soft);
+    color: var(--amber-dark);
+    font-family: 'DM Mono', monospace;
+    font-size: 5.7pt;
+    letter-spacing: .13em;
+  }
+  .insight p {
+    margin: 0;
+    font-family: 'Instrument Serif', serif;
+    font-size: 12pt;
+    line-height: 1.24;
+    color: var(--ink);
+    letter-spacing: -.003em;
+  }
+  .insight em { color: var(--teal-dark); }
+
+  /* ============ 02 IDE BISNIS ============ */
+  .idea-meta {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3.6mm;
+    margin-bottom: 3.7mm;
+  }
+  .meta-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 2.8mm;
+    padding: 2.85mm 3.3mm;
+    background: rgba(255,253,248,.62);
+    border: .3mm solid var(--line);
+    border-radius: 2.7mm;
+  }
+  .meta-icon {
+    flex: 0 0 auto;
+    width: 7.4mm; height: 7.4mm;
+    border-radius: 50%;
+    background: var(--teal-soft);
+    color: var(--teal-dark);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .meta-icon svg { width: 4.4mm; height: 4.4mm; }
+  .meta-text { min-width: 0; }
+  .mini-label {
+    display: block;
+    font-family: 'DM Mono', monospace;
+    font-size: 5.6pt;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--teal-dark);
+    margin-bottom: .8mm;
+  }
+  .meta-text p { margin: 0; font-size: 7.65pt; line-height: 1.4; color: var(--ink-2); }
+
+  .flow {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 3.4mm;
+    margin-bottom: 4mm;
+    position: relative;
+  }
+  .flow-card {
+    position: relative;
+    background: var(--white);
+    border: .3mm solid var(--line);
+    border-radius: 3.2mm;
+    padding: 3.25mm 3.2mm 3.25mm;
+    box-shadow: 0 .8mm 2mm rgba(16,43,63,.04);
+  }
+  .flow-card:not(:last-child)::after {
+    content: '→';
+    position: absolute;
+    top: 50%;
+    right: -3.8mm;
+    transform: translateY(-50%);
+    width: 4.2mm; height: 4.2mm;
+    border-radius: 50%;
+    background: var(--teal);
+    color: var(--white);
+    font-family: 'Instrument Sans', sans-serif;
+    font-size: 6.6pt;
+    font-weight: 700;
+    line-height: 1;
+    display: flex; align-items: center; justify-content: center;
+    z-index: 3;
+    box-shadow: 0 0 0 .6mm var(--paper);
+  }
+  .flow-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 2.3mm; }
+  .flow-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 8.3pt;
+    color: var(--amber-dark);
+    letter-spacing: .03em;
+  }
+  .flow-icon { width: 5.4mm; height: 5.4mm; color: var(--teal); }
+  .flow-title {
+    font-size: 7.15pt;
+    font-weight: 700;
+    letter-spacing: .035em;
+    text-transform: uppercase;
+    color: var(--ink);
+    margin-bottom: 1.1mm;
+    line-height: 1.22;
+  }
+  .flow-body { font-size: 7.3pt; line-height: 1.39; color: var(--ink-2); }
+
+  .differentiator {
+    display: flex;
+    align-items: center;
+    gap: 3mm;
+    background: var(--amber-soft);
+    border: .3mm solid #EAD2AB;
+    border-radius: 2.7mm;
+    padding: 2.55mm 3.6mm;
+  }
+  .diff-label {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    height: 5mm;
+    padding: 0 2.2mm;
+    border-radius: 99mm;
+    background: var(--amber);
+    color: var(--ink);
+    font-family: 'DM Mono', monospace;
+    font-size: 5.6pt;
+    letter-spacing: .12em;
+  }
+  .differentiator p { margin: 0; font-size: 7.85pt; line-height: 1.38; color: var(--ink-2); }
+  .differentiator strong { color: var(--ink); }
+
+  /* ============ PAGE 2 TOP ============ */
+  .page-2 { padding-top: 10mm; }
+
+  .p2-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 2.3mm;
+    margin-bottom: 3.7mm;
+    border-bottom: .3mm solid var(--line);
+    color: var(--ink-2);
+  }
+  .p2-brand {
+    display: flex;
+    align-items: center;
+    gap: 2mm;
+    font-family: 'DM Mono', monospace;
+    font-size: 6.15pt;
+    letter-spacing: .13em;
+    text-transform: uppercase;
+  }
+  .p2-brand .brand-name {
+    font-family: 'Instrument Sans', sans-serif;
+    font-weight: 700;
+    font-size: 6.7pt;
+    letter-spacing: .115em;
+    color: var(--ink);
+  }
+  .p2-brand .sep { color: var(--amber); font-family: 'Instrument Sans', sans-serif; font-weight: 700; letter-spacing: 0; }
+  .p2-page { font-family: 'DM Mono', monospace; font-size: 6.1pt; letter-spacing: .12em; color: var(--muted); }
+
+  .page-2 .block { margin-bottom: 4mm; }
+  .page-2 .sec-05 { margin-bottom: 0; }
+  .page-2 .sec-head { margin-bottom: 2.6mm; }
+  .page-2 h2 { font-size: 19pt; margin-bottom: 1.05mm; }
+  .page-2 .deck { font-size: 8.2pt; line-height: 1.38; }
+
+  /* ============ 03 PAIN RELIEVER ============ */
+  .table-wrap {
+    background: var(--white);
+    border: .3mm solid var(--line);
+    border-radius: 3.2mm;
+    overflow: hidden;
+    box-shadow: 0 .8mm 2.2mm rgba(16,43,63,.045);
+  }
+  table.relief { width: 100%; border-collapse: collapse; table-layout: fixed; }
+  table.relief col.c1 { width: 23.5%; }
+  table.relief col.c2 { width: 21%; }
+  table.relief col.c3 { width: 36.5%; }
+  table.relief col.c4 { width: 19%; }
+  table.relief thead th {
+    background: var(--ink);
+    color: rgba(255,253,248,.82);
+    font-family: 'DM Mono', monospace;
+    font-weight: 400;
+    font-size: 5.65pt;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    text-align: left;
+    padding: 1.95mm 2.8mm 1.85mm;
+    white-space: nowrap;
+  }
+  table.relief thead th:first-child { padding-left: 3.3mm; }
+  table.relief tbody td {
+    padding: 2mm 2.8mm 2.05mm;
+    border-top: .25mm solid var(--line-soft);
+    vertical-align: top;
+    font-size: 7.35pt;
+    line-height: 1.38;
+    color: var(--ink-2);
+  }
+  table.relief tbody tr:first-child td { border-top: 0; }
+  table.relief tbody tr:nth-child(even) td { background: #FAF6EF; }
+  table.relief tbody td:first-child { padding-left: 3.3mm; }
+  .t-pain { display: flex; align-items: flex-start; gap: 1.8mm; font-weight: 700; color: var(--ink); font-size: 7.55pt; line-height: 1.32; }
+  .t-pain .p-badge { margin-top: .15mm; }
+  .t-relief { color: var(--teal-dark); font-weight: 700; font-size: 7.35pt; line-height: 1.34; }
+  .t-result { display: flex; align-items: flex-start; gap: 1.4mm; font-weight: 700; color: var(--ink); font-size: 7.05pt; line-height: 1.33; }
+  .t-result svg { flex: 0 0 auto; width: 3.2mm; height: 3.2mm; margin-top: .15mm; }
+
+  /* ============ 04 GAIN CREATOR ============ */
+  .gain-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm 3.4mm; }
+  .gain-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 3mm;
+    padding: 2.5mm 3.5mm 2.5mm 3.2mm;
+    background: var(--white);
+    border: .3mm solid var(--line);
+    border-radius: 3.1mm;
+    box-shadow: 0 .8mm 2mm rgba(16,43,63,.04);
+  }
+  .gain-icon {
+    flex: 0 0 auto;
+    width: 9mm; height: 9mm;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--teal-soft);
+    color: var(--teal-dark);
+    margin-top: .3mm;
+  }
+  .gain-card:nth-child(2) .gain-icon,
+  .gain-card:nth-child(4) .gain-icon { background: var(--amber-soft); color: var(--amber-dark); }
+  .gain-icon svg { width: 5mm; height: 5mm; }
+  .gain-text { min-width: 0; flex: 1; }
+  .gain-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 5.45pt;
+    letter-spacing: .13em;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: .45mm;
+  }
+  .gain-title { font-size: 9.5pt; font-weight: 700; line-height: 1.16; color: var(--ink); letter-spacing: -.005em; }
+  .gain-creator { margin-top: .65mm; font-size: 7.1pt; font-weight: 700; color: var(--teal-dark); line-height: 1.3; }
+  .gain-body { margin-top: .75mm; font-size: 7.3pt; line-height: 1.38; color: var(--ink-2); }
+
+  /* ============ 05 PROPOSITION ============ */
+  .prop-card {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(110deg, #102B3F 0%, #113A4C 60%, #0C4C4D 100%);
+    color: var(--paper);
+    border-radius: 3.8mm;
+    padding: 3.8mm 6mm 4.2mm;
+    margin-bottom: 2.9mm;
+    box-shadow: 0 1.4mm 3.5mm rgba(16,43,63,.14);
+  }
+  .prop-card .ripples { width: 100mm; height: 100mm; right: -24mm; top: -42mm; opacity: .18; }
+  .prop-inner { position: relative; z-index: 1; }
+  .prop-kicker {
+    display: flex;
+    align-items: center;
+    gap: 1.8mm;
+    font-family: 'DM Mono', monospace;
+    font-size: 5.9pt;
+    letter-spacing: .16em;
+    color: var(--amber);
+    text-transform: uppercase;
+    margin-bottom: 1.6mm;
+  }
+  .prop-kicker::before { content: ''; width: 1.5mm; height: 1.5mm; border-radius: 50%; background: var(--amber); }
+  .prop-text {
+    margin: 0;
+    font-size: 10.5pt;
+    line-height: 1.47;
+    letter-spacing: -.004em;
+    color: rgba(255,253,248,.87);
+  }
+  .prop-text strong { color: var(--white); font-weight: 700; }
+  .prop-text .hl { color: var(--amber); font-weight: 700; }
+
+  .fit-strip {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    background: var(--white);
+    border: .3mm solid var(--line);
+    border-radius: 3mm;
+    overflow: hidden;
+    box-shadow: 0 .8mm 2mm rgba(16,43,63,.04);
+  }
+  .fit { padding: 2.4mm 3.5mm 2.5mm; border-left: .25mm solid var(--line-soft); }
+  .fit:first-child { border-left: 0; padding-left: 3.8mm; }
+  .fit-label {
+    display: flex;
+    align-items: center;
+    gap: 1.5mm;
+    font-family: 'DM Mono', monospace;
+    font-size: 5.45pt;
+    letter-spacing: .12em;
+    color: var(--teal-dark);
+    text-transform: uppercase;
+    margin-bottom: 1mm;
+  }
+  .fit-label::before { content: ''; width: 2.2mm; height: .45mm; border-radius: 1mm; background: var(--amber); }
+  .fit-body { font-size: 7.15pt; line-height: 1.4; color: var(--ink-2); }
+
+  .conclusion {
+    display: flex;
+    align-items: center;
+    gap: 3mm;
+    padding-top: 2.4mm;
+    margin-top: 3mm;
+    border-top: .3mm solid var(--line);
+  }
+  .conclusion .tag {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    height: 5mm;
+    padding: 0 2.2mm;
+    background: var(--ink);
+    color: var(--paper);
+    border-radius: 99mm;
+    font-family: 'DM Mono', monospace;
+    font-size: 5.5pt;
+    letter-spacing: .13em;
+  }
+  .conclusion p {
+    margin: 0;
+    font-family: 'Instrument Serif', serif;
+    font-size: 10.3pt;
+    line-height: 1.27;
+    color: var(--ink);
+  }
+  .conclusion em { color: var(--teal-dark); }
+
+  /* ============ FOOTER ============ */
+  .page-footer {
+    position: absolute;
+    left: 14mm;
+    right: 14mm;
+    bottom: 7mm;
+    display: flex;
+    align-items: center;
+    gap: 3.5mm;
+    font-family: 'DM Mono', monospace;
+    font-size: 5.6pt;
+    letter-spacing: .11em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+  .foot-line { flex: 1; height: 0; border-top: .25mm solid var(--line); }
+</style>
+</head>
+<body>
+<main>
+
+<!-- ================= PAGE 1 ================= -->
+<section class="page page-1">
+  <header class="masthead">
+    <div class="mast-left">
+      <div class="kicker">
+        <span class="pill">QUIZ PRA UAS</span>
+        <span class="slash">/</span>
+        <span>Analisis Studi Kasus</span>
+      </div>
+      <h1>LaundryTepat<span class="title-dot">.</span></h1>
+      <p class="tagline">Menjual <em>kepastian</em>, bukan sekadar kebersihan.</p>
+    </div>
+
+    <aside class="order-tag" aria-label="Ilustrasi tag pesanan LaundryTepat">
+      <span class="tag-notch left"></span>
+      <span class="tag-notch right"></span>
+      <div class="tag-head">
+        <svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6.5" fill="#0E7C78"/><path d="M6.8 12.4l3.3 3.3L17.4 8" fill="none" stroke="#F7F3EB" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="brand-name">LAUNDRYTEPAT</span>
+        <span class="tag-word">ORDER TAG</span>
+      </div>
+      <div class="tag-body">
+        <img class="qr" src="assets/qr.svg" alt="">
+        <div class="tag-info">
+          <span class="tag-small-label">No. pesanan</span>
+          <span class="tag-no">AMND–022</span>
+          <span class="tag-meta">Antar-jemput<br>2× / minggu</span>
+          <span class="tag-status">PASTI &amp; TERLACAK</span>
+        </div>
+      </div>
+      <div class="tag-foot">TERCATAT · TERLACAK · TEPAT WAKTU</div>
+    </aside>
+  </header>
+
+  <section class="case-band">
+    <svg class="ripples" viewBox="0 0 300 300" fill="none" aria-hidden="true">
+      <circle cx="150" cy="150" r="26" stroke="#FFFDF8" stroke-width="1.2"/>
+      <circle cx="150" cy="150" r="46" stroke="#FFFDF8" stroke-width="1.1"/>
+      <circle cx="150" cy="150" r="68" stroke="#FFFDF8" stroke-width="1"/>
+      <circle cx="150" cy="150" r="92" stroke="#FFFDF8" stroke-width=".9"/>
+      <circle cx="150" cy="150" r="118" stroke="#FFFDF8" stroke-width=".8"/>
+      <circle cx="150" cy="150" r="144" stroke="#FFFDF8" stroke-width=".7"/>
+      <circle cx="150" cy="150" r="170" stroke="#FFFDF8" stroke-width=".6"/>
+    </svg>
+    <div class="case-copy">
+      <div class="band-label">Kasus singkat</div>
+      <p>Amanda, mahasiswa perantau, tak punya waktu mencuci sendiri karena kuliah, organisasi, dan kerja paruh waktu. Ia memakai laundry ±2× seminggu, tetapi beberapa kali menerima <strong>pakaian tertukar, jumlah tak sesuai, atau terlambat</strong>. Kemeja untuk presentasi Senin belum siap meski dijanjikan selesai Minggu.</p>
+    </div>
+    <div class="case-stats">
+      <div class="stat">
+        <div class="stat-num">2<span>×</span></div>
+        <div class="stat-label">memakai laundry setiap minggu</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">1</div>
+        <div class="stat-label">kemeja untuk presentasi Senin</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">3</div>
+        <div class="stat-label">harapan: tepercaya, transparan, tepat waktu</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 01 MASALAH -->
+  <section class="block sec-01">
+    <div class="sec-head">
+      <div class="sec-eyebrow"><span class="sec-num">01</span><span class="sec-name">Masalah</span><span class="sec-line"></span></div>
+      <h2>Bukan sekadar tidak punya waktu<span class="dot-amber">.</span></h2>
+      <p class="deck">Dua lapis masalah: beban waktu Amanda, lalu layanan tidak konsisten yang mengubahnya menjadi ketidakpastian.</p>
+    </div>
+
+    <div class="problem-grid">
+      <div class="problem-copy">
+        <p>Amanda, mahasiswa perantau yang tinggal di kos, sibuk kuliah, organisasi, dan kerja paruh waktu. Karena tidak punya waktu mencuci sendiri, ia memakai jasa laundry sekitar dua kali seminggu.</p>
+        <p>Namun layanan itu tidak konsisten: pakaian tertukar, jumlah tidak sesuai, penyelesaian melewati jadwal, dan pesan WhatsApp lambat dibalas. Ketika kemeja untuk presentasi Senin belum siap, <strong>masalah operasional berubah menjadi risiko sosial dan emosional</strong>.</p>
+      </div>
+
+      <aside class="pain-card">
+        <div class="card-kicker">Pain yang dialami Amanda</div>
+        <ol class="pain-list">
+          <li><span class="p-badge">P1</span><span>Pakaian tertukar dengan pelanggan lain.</span></li>
+          <li><span class="p-badge">P2</span><span>Jumlah pakaian yang diterima tidak sesuai.</span></li>
+          <li><span class="p-badge">P3</span><span>Penyelesaian sering melewati jadwal.</span></li>
+          <li><span class="p-badge">P4</span><span>WhatsApp lambat dibalas; harus datang langsung.</span></li>
+          <li><span class="p-badge">P5</span><span>Lupa mengambil pakaian yang sudah selesai.</span></li>
+        </ol>
+      </aside>
+    </div>
+
+    <div class="insight">
+      <span class="insight-label">INTISARI</span>
+      <p>Amanda tidak membeli jasa cuci. Ia membeli <em>kepastian</em> bahwa pakaiannya kembali lengkap, bersih, dan siap pakai tepat waktu.</p>
+    </div>
+  </section>
+
+  <!-- 02 IDE BISNIS -->
+  <section class="block sec-02">
+    <div class="sec-head">
+      <div class="sec-eyebrow"><span class="sec-num">02</span><span class="sec-name">Ide Bisnis</span><span class="sec-line"></span></div>
+      <h2>LaundryTepat: kepastian yang diantarkan ke kos<span class="dot-amber">.</span></h2>
+      <p class="deck">Layanan laundry antar-jemput berbasis digital yang mencatat setiap item, memperlihatkan setiap proses, dan mempertanggungjawabkan setiap janji.</p>
+    </div>
+
+    <div class="idea-meta">
+      <div class="meta-card">
+        <span class="meta-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.6 7-11.2A7 7 0 1 0 5 9.8C5 15.4 12 21 12 21Z"/><circle cx="12" cy="9.8" r="2.5"/></svg>
+        </span>
+        <div class="meta-text">
+          <span class="mini-label">Target pelanggan</span>
+          <p>Mahasiswa perantau, penghuni kos, dan pekerja sibuk di sekitar kampus yang tidak punya waktu mencuci sendiri.</p>
+        </div>
+      </div>
+      <div class="meta-card">
+        <span class="meta-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5h12v17l-2.4-1.6-2.4 1.6-2.4-1.6-2.4 1.6L6 20.5v-17Z"/><path d="M9 8h6M9 11.5h6M9 15h3.5"/></svg>
+        </span>
+        <div class="meta-text">
+          <span class="mini-label">Model pendapatan</span>
+          <p>Tarif transparan per kg atau satuan, layanan ekspres, dan paket langganan bulanan sebagai opsi.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="flow">
+      <div class="flow-card">
+        <div class="flow-top">
+          <span class="flow-num">01</span>
+          <svg class="flow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14.5" rx="2.6"/><path d="M4 10h16M8 3.5v4M16 3.5v4"/><path d="M8.8 14h2M13.2 14h2"/></svg>
+        </div>
+        <div class="flow-title">Pesan &amp; jadwalkan</div>
+        <div class="flow-body">Pilih layanan, alamat, dan jam jemput. Estimasi harga tampil sebelum pesanan dibuat.</div>
+      </div>
+      <div class="flow-card">
+        <div class="flow-top">
+          <span class="flow-num">02</span>
+          <svg class="flow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.2V5.7A1.7 1.7 0 0 1 5.7 4h2.5M15.8 4h2.5A1.7 1.7 0 0 1 20 5.7v2.5M20 15.8v2.5a1.7 1.7 0 0 1-1.7 1.7h-2.5M8.2 20H5.7A1.7 1.7 0 0 1 4 18.3v-2.5"/><path d="M8 12h8M12 8v8"/></svg>
+        </div>
+        <div class="flow-title">Verifikasi &amp; tandai</div>
+        <div class="flow-body">Petugas menghitung item, membuat daftar digital, dan memasang tag QR unik pada pesanan.</div>
+      </div>
+      <div class="flow-card">
+        <div class="flow-top">
+          <span class="flow-num">03</span>
+          <svg class="flow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3.5" width="16" height="17" rx="2.6"/><path d="M4 7.6h16"/><circle cx="12" cy="13.5" r="3.7"/><path d="M9.2 13.6c1-.8 1.9-.8 2.8 0s1.9.8 2.8 0"/><circle cx="7.6" cy="5.6" r=".6" fill="currentColor" stroke="none"/></svg>
+        </div>
+        <div class="flow-title">Cuci &amp; pantau</div>
+        <div class="flow-body">Status diperbarui otomatis: diterima, dicuci, dikeringkan, disetrika, siap, lalu diantarkan.</div>
+      </div>
+      <div class="flow-card">
+        <div class="flow-top">
+          <span class="flow-num">04</span>
+          <svg class="flow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 6.5h10v9.5h-10z"/><path d="M13.5 9.5h4l3 3V16h-7z"/><circle cx="7.2" cy="17.3" r="1.9"/><circle cx="17.1" cy="17.3" r="1.9"/></svg>
+        </div>
+        <div class="flow-title">Antar &amp; konfirmasi</div>
+        <div class="flow-body">Pakaian tiba di kos sesuai jadwal. Amanda memeriksa jumlah dan kondisi sebelum pesanan selesai.</div>
+      </div>
+    </div>
+
+    <div class="differentiator">
+      <span class="diff-label">PEMBEDA</span>
+      <p>Laundry konvensional menjual <strong>kebersihan</strong>. <strong>LaundryTepat menjual kepastian</strong>: jumlah barang, waktu selesai, dan kondisi pakaian yang dapat diverifikasi.</p>
+    </div>
+  </section>
+
+  <footer class="page-footer">
+    <span>LaundryTepat · Analisis lima komponen bisnis</span>
+    <span class="foot-line"></span>
+    <span>01 / 02</span>
+  </footer>
+</section>
+
+<!-- ================= PAGE 2 ================= -->
+<section class="page page-2">
+  <header class="p2-top">
+    <div class="p2-brand">
+      <svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6.5" fill="#0E7C78"/><path d="M6.8 12.4l3.3 3.3L17.4 8" fill="none" stroke="#F7F3EB" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="brand-name">LAUNDRYTEPAT</span>
+      <span class="sep">/</span>
+      <span>Dari pain menjadi proposisi</span>
+    </div>
+    <div class="p2-page">HALAMAN 02 / 02</div>
+  </header>
+
+  <!-- 03 PAIN RELIEVER -->
+  <section class="block sec-03">
+    <div class="sec-head">
+      <div class="sec-eyebrow"><span class="sec-num">03</span><span class="sec-name">Pain Reliever → Pain</span><span class="sec-line"></span></div>
+      <h2>Setiap rasa sakit punya peredanya<span class="dot-amber">.</span></h2>
+      <p class="deck">Fitur tidak dibuat sekadar ada; setiap fitur diarahkan untuk menghapus pain spesifik yang dialami Amanda.</p>
+    </div>
+
+    <div class="table-wrap">
+      <table class="relief">
+        <colgroup><col class="c1"><col class="c2"><col class="c3"><col class="c4"></colgroup>
+        <thead>
+          <tr>
+            <th>Pain</th>
+            <th>Pain reliever</th>
+            <th>Cara kerja</th>
+            <th>Hasil bagi Amanda</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><div class="t-pain"><span class="p-badge">P1</span><span>Pakaian tertukar</span></div></td>
+            <td class="t-relief">Tag QR + pemrosesan per pesanan</td>
+            <td>ID unik per pesanan; pakaian dipisahkan per batch dan dicek sebelum masuk serta keluar mesin.</td>
+            <td><div class="t-result"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="#DCEDE9"/><path d="m4.9 8.2 2.1 2.1 4.1-4.5" fill="none" stroke="#0E7C78" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Tidak ada pakaian tertukar</span></div></td>
+          </tr>
+          <tr>
+            <td><div class="t-pain"><span class="p-badge">P2</span><span>Jumlah tidak sesuai</span></div></td>
+            <td class="t-relief">Hitung dua arah + manifest item</td>
+            <td>Item dihitung saat jemput, dikirim daftarnya ke pelanggan, lalu dicek ulang saat diantar.</td>
+            <td><div class="t-result"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="#DCEDE9"/><path d="m4.9 8.2 2.1 2.1 4.1-4.5" fill="none" stroke="#0E7C78" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Jumlah pasti sesuai</span></div></td>
+          </tr>
+          <tr>
+            <td><div class="t-pain"><span class="p-badge">P3</span><span>Melewati jadwal</span></div></td>
+            <td class="t-relief">Kapasitas terjadwal + SLA</td>
+            <td>Estimasi realistis, notifikasi proaktif, dan kompensasi bila terlambat (mis. ekspres gratis).</td>
+            <td><div class="t-result"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="#DCEDE9"/><path d="m4.9 8.2 2.1 2.1 4.1-4.5" fill="none" stroke="#0E7C78" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Tanggal selesai dapat dipegang</span></div></td>
+          </tr>
+          <tr>
+            <td><div class="t-pain"><span class="p-badge">P4</span><span>Respons lambat &amp; harus datang</span></div></td>
+            <td class="t-relief">Lacak mandiri + notifikasi otomatis</td>
+            <td>Status terbuka kapan saja, notifikasi otomatis, dan CS dengan target waktu respons.</td>
+            <td><div class="t-result"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="#DCEDE9"/><path d="m4.9 8.2 2.1 2.1 4.1-4.5" fill="none" stroke="#0E7C78" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Tidak perlu mengejar status</span></div></td>
+          </tr>
+          <tr>
+            <td><div class="t-pain"><span class="p-badge">P5</span><span>Lupa mengambil pakaian</span></div></td>
+            <td class="t-relief">Pengingat + opsi pengantaran</td>
+            <td>Notifikasi saat siap; pelanggan memilih ambil sendiri atau diantarkan ke kos.</td>
+            <td><div class="t-result"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="#DCEDE9"/><path d="m4.9 8.2 2.1 2.1 4.1-4.5" fill="none" stroke="#0E7C78" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Tidak menumpuk di outlet</span></div></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 04 GAIN CREATOR -->
+  <section class="block sec-04">
+    <div class="sec-head">
+      <div class="sec-eyebrow"><span class="sec-num">04</span><span class="sec-name">Gain Creator → Gain</span><span class="sec-line"></span></div>
+      <h2>Dari sekadar aman menjadi lebih tenang<span class="dot-amber">.</span></h2>
+      <p class="deck">Jika pain reliever menghapus hal yang mengganggu, gain creator menghadirkan manfaat yang membuat Amanda memilih LaundryTepat lagi.</p>
+    </div>
+
+    <div class="gain-grid">
+      <article class="gain-card">
+        <span class="gain-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.2 19 6v5.4c0 4.4-2.9 7.6-7 9.4-4.1-1.8-7-5-7-9.4V6l7-2.8Z"/><path d="m8.7 12 2.2 2.2 4.4-4.7"/></svg></span>
+        <div class="gain-text">
+          <div class="gain-tag">Gain 01</div>
+          <div class="gain-title">Dapat dipercaya</div>
+          <div class="gain-creator">Transparansi proses end-to-end</div>
+          <div class="gain-body">Status real-time, riwayat pesanan, dan bukti foto kondisi membuat setiap tahap dapat diverifikasi.</div>
+        </div>
+      </article>
+
+      <article class="gain-card">
+        <span class="gain-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5h12v17l-2.4-1.6-2.4 1.6-2.4-1.6-2.4 1.6L6 20.5v-17Z"/><path d="M9 8h6M9 11.5h6M9 15h3.5"/></svg></span>
+        <div class="gain-text">
+          <div class="gain-tag">Gain 02</div>
+          <div class="gain-title">Harga transparan</div>
+          <div class="gain-creator">Kalkulator harga + rincian biaya</div>
+          <div class="gain-body">Harga per item/kg terlihat sebelum memesan; invoice merinci biaya tanpa kejutan.</div>
+        </div>
+      </article>
+
+      <article class="gain-card">
+        <span class="gain-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13.2" r="7.1"/><path d="M12 9.6v3.6l2.3 1.4M9.5 3.4h5M12 3.4v2.1M18.1 7.1l1.4-1.4"/></svg></span>
+        <div class="gain-text">
+          <div class="gain-tag">Gain 03</div>
+          <div class="gain-title">Kepastian kualitas &amp; waktu</div>
+          <div class="gain-creator">Checklist perawatan + garansi</div>
+          <div class="gain-body">Perawatan sesuai bahan, garansi cuci ulang atau ganti, serta kompensasi bila terlambat.</div>
+        </div>
+      </article>
+
+      <article class="gain-card">
+        <span class="gain-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14.5" rx="2.6"/><path d="M4 10h16M8 3.5v4M16 3.5v4"/><path d="m8.7 15 2.1 2.1 4.2-4.6"/></svg></span>
+        <div class="gain-text">
+          <div class="gain-tag">Gain 04</div>
+          <div class="gain-title">Hemat waktu &amp; lebih tenang</div>
+          <div class="gain-creator">Antar-jemput terjadwal + pengingat</div>
+          <div class="gain-body">Amanda fokus kuliah, organisasi, dan kerja; pakaian penting tiba sebelum dibutuhkan.</div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 05 PROPOSITION -->
+  <section class="block sec-05">
+    <div class="sec-head">
+      <div class="sec-eyebrow"><span class="sec-num">05</span><span class="sec-name">Value Proposition</span><span class="sec-line"></span></div>
+      <h2>Satu janji yang dirancang untuk dibuktikan<span class="dot-amber">.</span></h2>
+    </div>
+
+    <div class="prop-card">
+      <svg class="ripples" viewBox="0 0 300 300" fill="none" aria-hidden="true">
+        <circle cx="150" cy="150" r="26" stroke="#FFFDF8" stroke-width="1.2"/>
+        <circle cx="150" cy="150" r="46" stroke="#FFFDF8" stroke-width="1.1"/>
+        <circle cx="150" cy="150" r="68" stroke="#FFFDF8" stroke-width="1"/>
+        <circle cx="150" cy="150" r="92" stroke="#FFFDF8" stroke-width=".9"/>
+        <circle cx="150" cy="150" r="118" stroke="#FFFDF8" stroke-width=".8"/>
+        <circle cx="150" cy="150" r="144" stroke="#FFFDF8" stroke-width=".7"/>
+        <circle cx="150" cy="150" r="170" stroke="#FFFDF8" stroke-width=".6"/>
+      </svg>
+      <div class="prop-inner">
+        <div class="prop-kicker">Value proposition</div>
+        <p class="prop-text">Untuk mahasiswa perantau seperti Amanda yang tidak punya waktu mencuci sendiri karena kuliah, organisasi, dan kerja paruh waktu, <strong>LaundryTepat</strong> adalah layanan laundry antar-jemput yang membuat pakaian kembali <span class="hl">lengkap, bersih, dan siap pakai tepat waktu</span>—dengan harga transparan, status yang dapat dilacak, dan jaminan kompensasi bila janji meleset.</p>
+      </div>
+    </div>
+
+    <div class="fit-strip">
+      <div class="fit">
+        <div class="fit-label">Customer Jobs</div>
+        <div class="fit-body">Pakaian bersih dan siap pakai tanpa mengganggu kuliah, organisasi, dan kerja.</div>
+      </div>
+      <div class="fit">
+        <div class="fit-label">Pain → Reliever</div>
+        <div class="fit-body">Tertukar, terlambat, respons lambat → tag QR, SLA, notifikasi otomatis, dan pengingat.</div>
+      </div>
+      <div class="fit">
+        <div class="fit-label">Gain → Creator</div>
+        <div class="fit-body">Tepercaya, transparan, dan pasti → lacak pesanan, rincian harga, garansi kualitas.</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="conclusion">
+    <span class="tag">KESIMPULAN</span>
+    <p>LaundryTepat tidak menjual mesin cuci atau deterjen; ia menjual <em>rasa aman</em> yang dapat dilacak, dihitung, dan dipertanggungjawabkan.</p>
+  </div>
+
+  <footer class="page-footer">
+    <span>LaundryTepat · Analisis lima komponen bisnis</span>
+    <span class="foot-line"></span>
+    <span>02 / 02</span>
+  </footer>
+</section>
+
+</main>
+</body>
+</html>
